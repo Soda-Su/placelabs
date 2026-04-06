@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4efe7;
+  --paper-strong: #ece1d3;
+  --ink: #3f342c;
+  --ink-strong: #1f1712;
+  --ink-soft: #6c5b50;
+  --border: rgba(63, 52, 44, 0.16);
+  --border-strong: rgba(63, 52, 44, 0.32);
+  --accent: #f1b84f;
+  --accent-strong: #f27649;
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(241, 184, 79, 0.2), transparent 28%),
+    radial-gradient(circle at top right, rgba(242, 118, 73, 0.12), transparent 30%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.hero-shell {
+  position: relative;
+  overflow: clip;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)),
+    linear-gradient(135deg, rgba(255, 247, 232, 0.95), rgba(244, 239, 231, 0.86));
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(63, 52, 44, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 52, 44, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent);
+  pointer-events: none;
+}
+
+.hero-brand {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--accent-strong);
+}
+
+.section-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.section-title {
+  margin-top: 0.9rem;
+  max-width: 26ch;
+  font-size: clamp(1.9rem, 3.2vw, 3.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--ink-strong);
+}
+
+::selection {
+  background: rgba(241, 184, 79, 0.45);
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    max-width: 100%;
+  }
+}
